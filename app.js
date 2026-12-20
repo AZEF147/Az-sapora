@@ -16,6 +16,8 @@ const state = saved || {
   theme: "light",
   sessions: []
 };
+state.showGrades ??= false;
+state.showReactions ??= false;
 
 const studentList = document.querySelector("#studentList");
 const selectedList = document.querySelector("#selectedList");
@@ -54,10 +56,22 @@ function render() {
   }
 
   studentList.innerHTML = students.map(student => {
-    const status = statusIcon(student.status);
     return `
       <div class="student-row" data-id="${student.id}">
-        <div class="student-name"><span class="avatar">${escapeHtml(initials(student.name))}</span>${escapeHtml(student.name)}</div>
+        <div class="student-main">
+          <div class="student-name"><span class="avatar">${escapeHtml(initials(student.name))}</span>${escapeHtml(student.name)}</div>
+          ${state.showGrades ? `
+            <label class="grade-control">
+              <span>الدرجة <strong class="grade-value">${Number.isFinite(student.grade) ? student.grade : 0}</strong></span>
+              <input type="range" min="0" max="100" step="1" value="${Number.isFinite(student.grade) ? student.grade : 0}" data-grade="${student.id}" aria-label="درجة ${escapeHtml(student.name)}" />
+            </label>` : ""}
+          ${state.showReactions ? `
+            <div class="reaction-strip" aria-label="تفاعلات ${escapeHtml(student.name)}">
+              ${reactionButton(student, "clap", "👏", "تشجيع")}
+              ${reactionButton(student, "star", "⭐", "نجمة")}
+              ${reactionButton(student, "idea", "💡", "فكرة")}
+            </div>` : ""}
+        </div>
         ${statusButton(student, "present", "✓", "حاضر")}
         ${statusButton(student, "late", "◷", "متأخر")}
         ${statusButton(student, "absent", "×", "غايب")}
@@ -83,6 +97,13 @@ function render() {
   document.querySelector("#progressRing").style.setProperty("--progress", percent);
   document.querySelector("#attendanceStat").textContent = `${recorded}/${state.students.length}`;
   document.querySelector("#studentCount").textContent = state.students.length;
+  const graded = state.students.filter(student => Number.isFinite(student.grade));
+  const average = graded.length
+    ? Math.round(graded.reduce((total, student) => total + student.grade, 0) / graded.length)
+    : 0;
+  document.querySelector("#averageGrade").textContent = `${average}%`;
+  document.querySelector("#toggleGrades").setAttribute("aria-pressed", String(state.showGrades));
+  document.querySelector("#toggleReactions").setAttribute("aria-pressed", String(state.showReactions));
 
   const selected = state.selected.map(id => state.students.find(student => student.id === id)).filter(Boolean);
   selectedList.innerHTML = selected.length ? selected.map(student => `
@@ -97,12 +118,31 @@ function render() {
   save();
 }
 
-function statusIcon(status) {
-  return status;
+if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("pointermove", event => {
+      const bounds = card.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      card.style.setProperty("--tilt-x", `${(0.5 - y) * 3}deg`);
+      card.style.setProperty("--tilt-y", `${(x - 0.5) * 3}deg`);
+      card.style.setProperty("--pointer-x", `${x * 100}%`);
+      card.style.setProperty("--pointer-y", `${y * 100}%`);
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+    });
+  });
 }
 
 function statusButton(student, status, icon, label) {
   return `<button class="status-button" type="button" data-status="${student.status === status ? status : ""}" data-set-status="${status}" data-id="${student.id}" aria-label="${label}">${icon}</button>`;
+}
+
+function reactionButton(student, type, emoji, label) {
+  const count = student.reactions?.[type] || 0;
+  return `<button class="reaction-button" type="button" data-reaction="${type}" data-id="${student.id}" aria-label="${label} لـ ${escapeHtml(student.name)}، ${count}">${emoji}<span>${count}</span></button>`;
 }
 
 studentList.addEventListener("click", event => {
@@ -120,7 +160,32 @@ studentList.addEventListener("click", event => {
       : [...state.selected, id];
   }
 
-  if (statusButton || selectButton) render();
+  const reactionButton = event.target.closest("[data-reaction]");
+  if (reactionButton) {
+    const student = state.students.find(item => item.id === Number(reactionButton.dataset.id));
+    if (student) {
+      student.reactions ||= { clap: 0, star: 0, idea: 0 };
+      student.reactions[reactionButton.dataset.reaction] =
+        (student.reactions[reactionButton.dataset.reaction] || 0) + 1;
+    }
+  }
+
+  if (statusButton || selectButton || reactionButton) render();
+});
+
+studentList.addEventListener("input", event => {
+  const slider = event.target.closest("[data-grade]");
+  if (!slider) return;
+  const student = state.students.find(item => item.id === Number(slider.dataset.grade));
+  if (!student) return;
+  student.grade = Number(slider.value);
+  slider.closest(".grade-control").querySelector(".grade-value").textContent = slider.value;
+  const graded = state.students.filter(item => Number.isFinite(item.grade));
+  const average = Math.round(graded.reduce((total, item) => total + item.grade, 0) / graded.length);
+  document.querySelector("#averageGrade").textContent = `${average}%`;
+});
+studentList.addEventListener("change", event => {
+  if (event.target.matches("[data-grade]")) save();
 });
 
 selectedList.addEventListener("click", event => {
@@ -178,10 +243,13 @@ function updateTimer() {
 }
 
 function setTimer(minutes) {
+  minutes = Math.max(1, Math.min(60, Math.round(minutes)));
   clearInterval(timerId);
   timerId = null;
   timerSeconds = minutes * 60;
   document.querySelector("#timerState").textContent = "اضغط للتشغيل";
+  document.querySelector("#timerRange").value = minutes;
+  document.querySelector("#timerRangeValue").textContent = `${minutes} دقيقة`;
   updateTimer();
   document.querySelectorAll("[data-minutes]").forEach(button =>
     button.classList.toggle("active", Number(button.dataset.minutes) === minutes)
@@ -218,6 +286,28 @@ document.querySelector("#resetTimer").addEventListener("click", () => {
 document.querySelectorAll("[data-minutes]").forEach(button =>
   button.addEventListener("click", () => setTimer(Number(button.dataset.minutes)))
 );
+document.querySelector("#timerRange").addEventListener("input", event => {
+  const minutes = Number(event.target.value);
+  document.querySelector("#timerRangeValue").textContent = `${minutes} دقيقة`;
+  document.querySelectorAll("[data-minutes]").forEach(button =>
+    button.classList.toggle("active", Number(button.dataset.minutes) === minutes)
+  );
+  timerSeconds = minutes * 60;
+  if (timerId) {
+    clearInterval(timerId);
+    timerId = null;
+    document.querySelector("#timerState").textContent = "اضغط للتشغيل";
+  }
+  updateTimer();
+});
+document.querySelector("#toggleGrades").addEventListener("click", () => {
+  state.showGrades = !state.showGrades;
+  render();
+});
+document.querySelector("#toggleReactions").addEventListener("click", () => {
+  state.showReactions = !state.showReactions;
+  render();
+});
 document.querySelector("#startSelected").addEventListener("click", () => setTimer(10));
 document.querySelector("#openTimerNav").addEventListener("click", () =>
   document.querySelector("#timerCard").scrollIntoView({ behavior: "smooth", block: "center" })
