@@ -1,0 +1,20 @@
+{
+  "name": "سبورة - AZ Future Studio",
+  "short_name": "سبورة",
+  "description": "منصة تنظيم الحصة والحضور والوقت",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6fa",
+  "theme_color": "#6c63ff",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

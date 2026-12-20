@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <meta name="description" content="سبورة — مساعد المعلم لتنظيم الحصة والحضور والوقت" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <title>سبورة | AZ Future Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="القائمة الرئيسية">
+      <a class="brand" href="#" aria-label="سبورة">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 4.5h14v15H5zM8 8h8M8 12h8M8 16h5" /></svg>
+        </span>
+        <span>سبورة</span>
+      </a>
+
+      <nav class="nav">
+        <a class="nav-item active" href="#dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z" /></svg>
+          <span>الرئيسية</span>
+        </a>
+        <a class="nav-item" href="#students">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+          <span>الطلاب</span>
+        </a>
+        <button class="nav-item" type="button" id="openTimerNav">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l3 2M9 2h6" /></svg>
+          <span>المؤقت</span>
+        </button>
+        <button class="nav-item" type="button" id="randomNav">
+          <svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          <span>اختيار عشوائي</span>
+        </button>
+      </nav>
+
+      <div class="studio">
+        <span>صُنع بحب في مصر</span>
+        <strong>AZ Future Studio</strong>
+      </div>
+    </aside>
+
+    <main class="main" id="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="todayDate">السبت، 19 ديسمبر</p>
+          <h1>نهارك سعيد يا أستاذ</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" type="button" id="shareApp" aria-label="مشاركة الموقع">
+            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>
+          </button>
+          <button class="icon-button" type="button" id="backupMenu" aria-label="النسخ والبيانات">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          </button>
+          <button class="icon-button" type="button" id="themeToggle" aria-label="تبديل المظهر">
+            <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero-grid" aria-label="ملخص الحصة">
+        <article class="card welcome-card">
+          <div class="card-heading">
+            <div>
+              <p class="card-kicker">نظّم وقتك</p>
+              <h2>سيب لنفسك وقت تتنفس.</h2>
+            </div>
+            <span class="status-pill"><span></span> الحصة نشطة</span>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-icon purple">
+                <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+              </div>
+              <div><strong id="studentCount">8</strong><span>عدد الطلاب</span></div>
+            </div>
+            <div class="stat">
+              <div class="stat-icon green">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" /></svg>
+              </div>
+              <div><strong id="attendanceStat">5/8</strong><span>حضور النهارده</span></div>
+            </div>
+            <div class="stat">
+              <div class="stat-icon orange">
+                <svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l4-5 3 3 5-7" /></svg>
+              </div>
+              <div><strong id="averageGrade">0%</strong><span>متوسط الدرجات</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card timer-card" id="timerCard">
+          <div class="card-heading">
+            <div>
+              <p class="card-kicker">اختبار الشهر</p>
+              <h2>ابدأ من هنا</h2>
+            </div>
+            <button class="small-button" type="button" id="resetTimer" aria-label="إعادة المؤقت">
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" /></svg>
+            </button>
+          </div>
+          <button class="timer-display" type="button" id="timerToggle" aria-label="تشغيل المؤقت">
+            <span id="timerMinutes">25</span><b>:</b><span id="timerSeconds">00</span>
+            <small id="timerState">اضغط للتشغيل</small>
+          </button>
+          <div class="timer-presets" aria-label="تغيير مدة المؤقت">
+            <button type="button" data-minutes="5">5 د</button>
+            <button type="button" data-minutes="10">10 د</button>
+            <button class="active" type="button" data-minutes="25">25 د</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="card attendance-card">
+          <div class="attendance-head">
+            <div>
+              <p class="card-kicker">حضور اليوم</p>
+              <h2 id="attendanceDate">السبت، 19 ديسمبر</h2>
+            </div>
+            <button class="primary-button" type="button" id="addStudent">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+              ضيف طلابك
+            </button>
+          </div>
+
+          <div class="attendance-summary">
+            <div class="progress-ring" id="progressRing" style="--progress:63">
+              <div><strong id="attendancePercent">63%</strong><span>نسبة الحضور</span></div>
+            </div>
+            <div class="attendance-legend">
+              <div><span class="dot present"></span><strong id="presentCount">4</strong><small>حاضر</small></div>
+              <div><span class="dot late"></span><strong id="lateCount">1</strong><small>متأخر</small></div>
+              <div><span class="dot absent"></span><strong id="absentCount">3</strong><small>غايب</small></div>
+              <div><span class="dot pending"></span><strong id="pendingCount">0</strong><small>لسه</small></div>
+            </div>
+          </div>
+
+          <div class="student-toolbar" id="students">
+            <label class="search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+              <input id="studentSearch" type="search" placeholder="ابحث عن طالب" />
+            </label>
+            <button class="text-button" type="button" id="pickRandom">اختيار عشوائي</button>
+            <button class="text-button" type="button" id="saveSession">حفظ الحصة</button>
+            <label class="filter-check">
+              <input id="presentOnly" type="checkbox" />
+              <span>من الحاضرين بس</span>
+            </label>
+            <label class="filter-check">
+              <input id="uniqueOnly" type="checkbox" checked />
+              <span>من غير تكرار</span>
+            </label>
+          </div>
+
+          <div class="student-list" id="studentList"></div>
+        </article>
+
+        <aside class="card selected-card">
+          <div class="card-heading">
+            <div>
+              <p class="card-kicker">اللي اتختاروا</p>
+              <h2>قائمة سريعة</h2>
+            </div>
+            <button class="small-button" type="button" id="clearSelected" aria-label="مسح الاختيارات">
+              <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V3h8v3M19 6l-1 15H6L5 6M10 10v7M14 10v7" /></svg>
+            </button>
+          </div>
+          <div class="selected-list" id="selectedList"></div>
+          <button class="start-selected" type="button" id="startSelected">ابدأ بـ 10 دقايق</button>
+        </aside>
+      </section>
+    </main>
+
+      <dialog id="dataDialog">
+        <div class="dialog-shell">
+          <div class="dialog-head">
+            <div><p class="card-kicker">بياناتك محفوظة بأمان</p><h2>النسخ والمشاركة والطباعة</h2></div>
+            <button class="icon-button" type="button" id="closeDataDialog" aria-label="إغلاق">
+              <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></svg>
+            </button>
+          </div>
+          <div class="data-actions">
+            <button type="button" id="exportBackup">تحميل نسخة احتياطية</button>
+            <button type="button" id="importBackup">استعادة نسخة</button>
+            <button type="button" id="exportCsv">تصدير كشف CSV</button>
+            <button type="button" id="printPage">طباعة الحصة</button>
+          </div>
+          <div class="cloud-settings">
+            <div>
+              <strong>المزامنة السحابية</strong>
+              <span id="cloudStatus">غير متصل</span>
+            </div>
+            <label>
+              رابط المشروع
+              <input id="supabaseUrl" type="url" placeholder="https://xxxx.supabase.co" />
+            </label>
+            <label>
+              مفتاح anon
+              <input id="supabaseKey" type="password" placeholder="sb_publishable_... أو anon key" />
+            </label>
+            <div class="cloud-buttons">
+              <button type="button" id="saveCloud">حفظ واتصال</button>
+              <button type="button" id="syncCloud">رفع السحابة</button>
+            </div>
+          </div>
+          <input id="backupFile" type="file" accept=".json,application/json" hidden />
+        </div>
+      </dialog>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="studentDialog">
+      <form method="dialog" id="studentForm">
+        <div class="dialog-head">
+          <div><p class="card-kicker">طالب جديد</p><h2>ضيف طالب للسبورة</h2></div>
+          <button class="icon-button" value="cancel" aria-label="إغلاق" formnovalidate>
+            <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <label>
+          اسم الطالب
+          <input id="studentName" type="text" required maxlength="50" placeholder="مثال: علي محمد" />
+        </label>
+        <button class="primary-button full" type="submit" value="default">إضافة الطالب</button>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
