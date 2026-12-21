@@ -1,4 +1,4 @@
-const CACHE_NAME = "saboura-v2";
+const CACHE_NAME = "saboura-v3";
 const ASSETS = [
   "./",
   "./index.html",
