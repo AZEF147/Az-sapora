@@ -39,6 +39,10 @@
           <svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
           <span>اختيار عشوائي</span>
         </button>
+        <button class="nav-item" type="button" id="workspaceNav">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8M12 18v4M7 9h4M7 13h10"/></svg>
+          <span>مساحتي</span>
+        </button>
       </nav>
 
       <div class="studio">
@@ -186,6 +190,25 @@
           <button class="start-selected" type="button" id="startSelected">ابدأ بـ 10 دقايق</button>
         </aside>
       </section>
+
+      <section id="workspacePanel" class="card workspace-panel" hidden>
+        <header class="workspace-header">
+          <div>
+            <p class="card-kicker">مساحتك التعليمية</p>
+            <h2 id="workspaceTitle">لوحة المدرسة</h2>
+          </div>
+          <div class="workspace-user">
+            <span id="workspaceRole"></span>
+            <strong id="workspaceName"></strong>
+            <button type="button" class="text-button" id="workspaceExport">تصدير تقريري</button>
+            <button type="button" class="text-button" id="workspaceBack">السبورة الرئيسية</button>
+            <button type="button" class="text-button" id="workspaceSignOut">تسجيل الخروج</button>
+          </div>
+        </header>
+        <div id="workspaceMetrics" class="workspace-metrics"></div>
+        <div id="workspaceActions" class="workspace-actions"></div>
+        <div id="workspaceContent" class="workspace-content"></div>
+      </section>
     </main>
 
       <dialog id="dataDialog">
@@ -206,6 +229,43 @@
             <div>
               <strong>المزامنة السحابية</strong>
               <span id="cloudStatus">غير متصل</span>
+            </div>
+            <div class="account-settings">
+              <strong>حسابات الطالب والمدرس والسنتر</strong>
+              <p>أنشئ حسابك أو سجّل الدخول بعد تشغيل ملف إعداد Supabase.</p>
+              <label>
+                اسم العرض
+                <input id="accountName" type="text" maxlength="60" placeholder="الاسم" />
+              </label>
+              <label>
+                البريد الإلكتروني
+                <input id="accountEmail" type="email" autocomplete="username" placeholder="name@example.com" />
+              </label>
+              <label>
+                كلمة المرور
+                <input id="accountPassword" type="password" autocomplete="current-password" minlength="8" placeholder="8 أحرف على الأقل" />
+              </label>
+              <label>
+                نوع الحساب عند التسجيل
+                <select id="accountRole">
+                  <option value="student">طالب</option>
+                  <option value="teacher">مدرس</option>
+                  <option value="center">سنتر تعليمي</option>
+                </select>
+              </label>
+              <label id="organizationNameField" hidden>
+                اسم السنتر أو المؤسسة
+                <input id="organizationName" type="text" maxlength="80" placeholder="اسم المؤسسة" />
+              </label>
+              <div class="cloud-buttons">
+                <button type="button" id="createAccount">إنشاء حساب</button>
+                <button type="button" id="loginAccount">تسجيل الدخول</button>
+              </div>
+              <label>
+                كود الصف للطالب
+                <input id="accountJoinCode" type="text" maxlength="12" placeholder="أدخل كود المدرس" />
+              </label>
+              <button class="text-button" type="button" id="joinClassAccount">انضمام للصف</button>
             </div>
             <label>
               رابط المشروع
